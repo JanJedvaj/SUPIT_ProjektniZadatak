@@ -1,0 +1,95 @@
+.nav-link {
+    color: #fff;
+}
+
+
+:root {
+    --purple: #c21b67;
+    --purple-02: #c21b6633;
+    --black-text-shadow: 1px 1px 0 #000
+}
+
+@media (hover: none) and (pointer: coarse) {
+    html {
+        overflow-x: clip
+    }
+}
+
+body {
+    overflow-x: clip
+}
+
+a[router-link] * {
+    pointer-events: none
+}
+
+main#pocetna ~ footer {
+    display: none !important
+}
+
+.main-img {
+    max-height: 35vh;
+    transform: translateY(-100%);
+    animation: reset 1s forwards;
+    text-shadow: var(--black-text-shadow)
+}
+
+.main-title {
+    border-bottom: .3rem solid var(--bs-yellow);
+    transform: translateY(50%);
+    animation: reset 1s forwards
+}
+
+@media (max-width: 1199.98px) {
+    .main-title, .news-title {
+        width: 100% !important
+    }
+}
+
+@media (min-width: 576px) {
+    .w-sm-60 {
+        width: 60% !important
+    }
+}
+
+@keyframes reset {
+    to {
+        transform: none;
+        opacity: 1
+    }
+}
+
+
+header i[class^="bi bi-box-"] {
+    transform: scale(1.5)
+}
+
+header #navbar-sections {
+    transition: 500ms cubic-bezier(.7, 1.89, .48, .6)
+}
+
+header #navbar-sections.sections-hidden {
+    transform: translateX(100%);
+    opacity: 0;
+    height: 0
+}
+
+footer {
+    height: 35vh;
+    background: url("/assets/img/footer.jpg") center/cover no-repeat;
+    text-shadow: var(--black-text-shadow)
+}
+
+.ui-autocomplete {
+    max-height: 30vh;
+    overflow: hidden auto;
+    font-weight: 700
+}
+
+.ui-autocomplete > li:hover, .ui-state-active {
+    margin: initial !important;
+    color: initial !important;
+    font-weight: 700 !important;
+    border: #eee !important;
+    background-color: #eee !important
+}

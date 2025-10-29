@@ -1,0 +1,129 @@
+<html lang="hr" data-lt-installed="true">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUPIT Projekt</title>
+    <link rel="shortcut icon" href="/favicon.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&amp;display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/main.css">
+    <link rel="stylesheet" href="/css/views.css">
+</head>
+<body class="d-flex flex-column min-vh-100 w-100">
+<header class="sticky-top overflow-hidden" style="">
+    <nav class="navbar navbar-expand-xl navbar-dark bg-dark">
+        <div class="container-fluid px-xl-5 d-flex align-items-center">
+            <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-label="menu" aria-expanded="false">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="navbar-nav">
+                <div class="nav-item">
+                    <a class="nav-link ps-2" href="/login.html" >Prijavi se<i class="bi bi-box-arrow-in-right text-info d-inline-block px-2"></i></a>
+                </div>
+            </div>
+            <div id="navbar-collapse" class="navbar-collapse collapse">
+                <ul class="navbar-nav mb-xl-0 mb-2 py-2">
+                    <li class="nav-item px-2">
+                        signIn           <a class="nav-link" style="display: none" href="/odjava"><i class="bi bi-box-arrow-in-left d-inline-block ms-1 px-2"></i>Odjavi <span id="header-username" class="text-info"></span></a>
+                    </li>
+                    <li class="nav-item px-2">
+                        <a class="nav-link" href="/" ><i class="bi bi-house-fill px-2"></i>Početna</a>
+                    </li>
+                    <li class="nav-item px-2">
+                        <a class="nav-link active" href="/about_us.html" ><i class="bi bi-chat-right-text-fill px-2"></i>O nama</a>
+                    </li>
+                    <li class="nav-item px-2">
+                        <a class="nav-link" href="/news.html" ><i class="bi bi-info-circle-fill px-2"></i>Novosti</a>
+                    </li>
+                    <li class="nav-item px-2">
+                        <a class="nav-link" href="/curriculum.html" ><i class="bi bi-calendar3-fill px-2"></i>Nastavni plan</a>
+                    </li>
+                    <li class="nav-item px-2">
+                        <a class="nav-link" href="javascript:;" data-bs-toggle="modal" data-bs-target="#modal-contact"><i class="bi bi-envelope-fill px-2"></i>Kontakt</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main id="registracija" class="m-auto p-3">
+    <h5 class="mb-4">REGISTRACIJA KORISNIKA</h5>
+    <form id="auth" class="modal-body" action="https://www.fulek.com/data/api/user/register" method="post" spellcheck="false" autocomplete="">
+        <div class="mb-3">
+            <label for="username" class="form-label fw-bold">Korisničko ime:</label>
+            <input type="email" class="form-control" id="email" name="username" title="Ovo polje je obavezno!" placeholder="E-mail adresa..." oninvalid="this.setCustomValidity('Neispravan email!')" oninput="this.setCustomValidity('')" required="">
+        </div>
+        <div class="mb-3">
+            <label for="password" class="form-label fw-bold">Lozinka:</label>
+            <input type="password" class="form-control" id="password" name="password" title="Ovo polje je obavezno!" oninvalid="this.setCustomValidity('Ispunite ovo polje!')" oninput="this.setCustomValidity('')" required="">
+        </div>
+        <div id="error" class="text-danger" style="display: none"></div>
+        <button type="submit" class="btn btn-dark me-2 w-100 mb-3">
+            Registriraj se
+        </button>
+    </form>
+</main>
+
+
+
+<footer class="mt-auto d-flex justify-content-center align-items-center text-center fs-1 fw-bold text-white px-5">
+    <div>
+        BUDI IZVRSTAN U ONOM ŠTO VOLIŠ
+        <div class="text-danger">ZAISKRI</div>
+    </div>
+</footer>
+
+<div id="modal-contact" class="modal fade">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content h-50">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <i class="bi bi-envelope-fill text-info px-2"></i>Kontaktirajte nas
+                </h2>
+            </div>
+            <form class="modal-body" action="https://www.fulek.com/mvc/supit/project-contact-form" method="post" spellcheck="false" autocomplete="">
+                <div class="mb-3">
+                    <label for="FullName" class="form-label fw-bold">Puno ime:</label>
+                    <input type="text" class="form-control" id="name" name="FullName" title="Ovo polje je obavezno!" oninvalid="this.setCustomValidity('Ispunite ovo polje!')" oninput="this.setCustomValidity('')" required="">
+                </div>
+                <div class="mb-3">
+                    <label for="Email" class="form-label fw-bold">E-mail:</label>
+                    <input type="email" class="form-control" id="email" name="Email" title="Ovo polje je obavezno!" oninvalid="this.setCustomValidity('Neispravan email!')" oninput="this.setCustomValidity('')" required="">
+                </div>
+                <div class="mb-3">
+                    <label for="Importance" class="form-label fw-bold">Važnost poruke:</label>
+                    <select class="form-select" id="importance" name="Importance">
+                        <option value="Visoka" selected="">Visoka</option>
+                        <option value="Niska">Niska</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="Message" class="form-label fw-bold">Vaša poruka:</label>
+                    <textarea class="form-control" id="message" name="Message" rows="4" title="Ovo polje je obavezno!" oninvalid="this.setCustomValidity('Ispunite ovo polje!')" oninput="this.setCustomValidity('')" required=""></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-check-label fw-bold" for="ReceiveNewsletter">
+                        Želim primati obavijesti:
+                    </label>
+                    <input type="checkbox" class="form-check-input ms-2 float-none align-text-top" id="newsletter" name="ReceiveNewsletter" value="true">
+                </div>
+                <button type="submit" class="btn btn-primary me-2">Pošalji</button>
+                <button class="btn btn-danger" data-bs-dismiss="modal">Odustani</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+<script src="auth.js"></script>
+<script src="main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
+
+
+</html>
